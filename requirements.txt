@@ -1,0 +1,2 @@
+# The demo needs Python 3.10+ only. It uses the standard library.
+# No pip packages, Node.js, GPU, or model download are required.

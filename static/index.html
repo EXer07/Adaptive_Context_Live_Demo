@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f9">
+  <title>Context Lab · Step by step</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Context Lab home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Context Lab</a>
+    <nav class="tabs" aria-label="Main navigation"><button id="tab-demo" class="active" aria-current="page">Walkthrough</button><button id="tab-results">Experiment results</button></nav>
+    <span class="header-note">An interactive learning demo</span>
+  </header>
+  <main>
+    <div class="page-heading"><h1>From a question to an answer.</h1><p>See what the system keeps and checks. Press Start on each step to follow along.</p></div>
+    <div id="error" role="alert" hidden></div>
+    <section id="demo-view" aria-label="Interactive walkthrough">
+      <div class="question-context">
+        <div class="question-caption">The question</div>
+        <h2 id="question-title">Loading questions…</h2>
+        <p id="case-tag" hidden></p>
+        <div class="setup-actions">
+          <details id="question-options" class="setup-disclosure">
+            <summary>Change question</summary>
+            <div class="setup-fields">
+              <label for="search">Search questions <span class="muted">(optional)</span></label><input id="search" type="search" placeholder="Try war, Naruto, canal…" autocomplete="off">
+              <label for="question">Choose a question</label><select id="question" aria-label="Choose a dataset question"></select><p id="question-count" class="hint"></p>
+              <p class="hint">You can leave the search empty. The starred questions are good places to start.</p>
+            </div>
+          </details>
+          <details id="demo-options" class="setup-disclosure">
+            <summary>Demo settings</summary>
+            <div class="setup-fields">
+              <label for="method">Text selection</label><select id="method"><option value="verified">Automatic + checks (recommended)</option><option value="adaptive">Automatic, without checks</option><option value="fixed60">Keep a fixed 60%</option><option value="fixed80">Keep a fixed 80%</option><option value="full">Use all text</option><option value="manual">Choose how much to keep</option></select>
+              <div id="manual-wrap" hidden><label for="manual">Text to keep</label><select id="manual"><option value="0.4">40%</option><option value="0.6">60%</option><option value="0.8">80%</option><option value="1">100%</option></select><p class="hint">Checks are shown, but text is not added automatically.</p></div>
+              <label for="mode">Answer source</label><select id="mode"><option value="replay">Recorded answer · no API call</option><option value="live">New Qwen answer · uses API</option></select>
+              <p id="mode-note" class="hint"></p><p id="api-status" class="hint"></p>
+            </div>
+          </details>
+          <span id="run-mode" class="mode-label">Recorded answer · no API call</span>
+        </div>
+      </div>
+      <nav id="progress" class="progress" aria-label="Walkthrough stages"></nav>
+      <article class="lesson" aria-label="Current step">
+        <div class="stage-heading"><div><span id="stage-eyebrow" class="stage-count"></span><h3 id="stage-title"></h3><p id="stage-description" hidden></p></div><span id="stage-badge" class="stage-badge"></span></div>
+        <div id="simple-content" aria-live="polite" aria-atomic="true"></div>
+        <div class="transport"><button id="previous" class="quiet">← Back</button><span id="step-counter" class="hint"></span><button id="next" class="primary">Next →</button></div>
+      </article>
+      <div class="support-actions">
+        <details id="technical-details" class="technical-details"><summary>Look under the hood</summary><div class="technical-body"><p class="hint">Context is the text given to the AI. Tokens measure text length. Retention is the target share to keep. Coverage checks look for missing signals; passing does not guarantee a correct answer.</p><div id="metrics" class="metrics"></div><div id="stage-content"></div><p class="data-disclosure"><strong>About this demo.</strong> MiniLM scores and token counts were prepared in advance. Python runs the selection rules and checks again for each question. Replay uses recorded answers; Live calls Qwen once using the final text.</p></div></details>
+        <details class="more-actions"><summary>More options</summary><div class="utility-buttons"><button id="autoplay" class="quiet">Play automatically</button><button id="reset" class="quiet">Start over</button><button id="export" class="quiet">Export JSON ↓</button><button id="presenter" class="quiet">Presentation view</button></div></details>
+      </div>
+      <p class="walkthrough-note">Take it one step at a time. No AI request is made until the answer step.</p>
+    </section>
+    <section id="results-view" aria-label="Recorded experiment results" hidden></section>
+    <footer><span>Context Lab · Adaptive context selection</span><span>Titiphon Phunmongkon · Cognitive Computing</span></footer>
+  </main>
+</body>
+</html>
